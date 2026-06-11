@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitView</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth-modal.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <a href="#" class="logo" id="logoLink" aria-label="OrbitView Home">
+        <i class="fa-solid fa-globe logo__icon"></i>
+        <span class="logo__text">OrbitView</span>
+      </a>
+    </div>
+    <div class="topbar__center">
+      <form class="search-form" id="searchForm" role="search">
+        <input type="search" class="search-input" id="searchInput" placeholder="Search" autocomplete="off"
+          aria-label="Search videos" />
+        <button type="submit" class="search-btn" aria-label="Submit search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+      <button class="icon-btn mobile-search-btn" id="mobileSearchBtn" aria-label="Open search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+    <div class="topbar__right">
+      <button class="icon-btn notif-btn" id="notifBtn" aria-label="Notifications" style="display:none;">
+        <i class="fa-regular fa-bell"></i>
+        <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+      </button>
+      <button class="signin-btn" id="topSignInBtn">
+        <i class="fa-regular fa-circle-user"></i>
+        <span>Sign in</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile search bar -->
+  <div class="mobile-search-bar" id="mobileSearchBar">
+    <form class="search-form search-form--mobile" id="mobileSearchForm" role="search">
+      <button type="button" class="icon-btn back-btn" id="mobileSearchBack" aria-label="Close search">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <input type="search" class="search-input" id="mobileSearchInput" placeholder="Search" autocomplete="off"
+        aria-label="Search videos" />
+      <button type="submit" class="search-btn" aria-label="Submit search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- ===== LAYOUT ===== -->
+  <div class="layout">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav">
+        <ul class="nav-list">
+          <li class="nav-item nav-item--active" id="navHome">
+            <a href="#" class="nav-link" data-page="home">
+              <i class="fa-solid fa-house"></i><span>Home</span>
+            </a>
+          </li>
+          <li class="nav-item" id="navShorts">
+            <a href="#" class="nav-link" data-page="shorts">
+              <i class="fa-solid fa-film"></i><span>Shorts</span>
+            </a>
+          </li>
+          <li class="nav-item" id="navSubs">
+            <a href="#" class="nav-link" data-page="subscriptions">
+              <i class="fa-solid fa-rss"></i><span>Subscriptions</span>
+            </a>
+          </li>
+          <li class="nav-item nav-item--hidden" id="navChannel">
+            <a href="#" class="nav-link" id="yourChannelLink" data-page="my-channel">
+              <i class="fa-solid fa-circle-user"></i><span>Your Channel</span>
+            </a>
+          </li>
+          <li class="nav-item" id="navHistory">
+            <a href="#" class="nav-link" data-page="history">
+              <i class="fa-solid fa-clock-rotate-left"></i><span>History</span>
+            </a>
+          </li>
+          <li class="nav-item" id="navLiked">
+            <a href="#" class="nav-link" data-page="liked">
+              <i class="fa-solid fa-thumbs-up"></i><span>Liked videos</span>
+            </a>
+          </li>
+          <li class="nav-item" id="navSettings">
+            <a href="#" class="nav-link" data-page="settings">
+              <i class="fa-solid fa-gear"></i><span>Settings</span>
+            </a>
+          </li>
+        </ul>
+
+        <hr class="sidebar__divider" />
+
+        <div class="sidebar__section-title">Explore</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="fa-solid fa-music"></i><span>Music</span></a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="fa-solid fa-gamepad"></i><span>Gaming</span></a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="fa-solid fa-newspaper"></i><span>News</span></a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link show-more-link" id="showMoreBtn">
+              <i class="fa-solid fa-chevron-down"></i><span>Show more</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="nav-list extra-links" id="extraLinks">
+          <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-fire"></i><span>Trending</span></a>
+          </li>
+          <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-trophy"></i><span>Sports</span></a>
+          </li>
+          <li class="nav-item"><a href="#" class="nav-link"><i
+                class="fa-solid fa-graduation-cap"></i><span>Learning</span></a></li>
+          <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-shirt"></i><span>Fashion &amp;
+                Beauty</span></a></li>
+        </ul>
+
+        <!-- Subscriptions sidebar list (shown when logged in) -->
+        <div id="sidebarSubsSection" style="display:none;">
+          <hr class="sidebar__divider" />
+          <div class="sidebar__section-title">Subscriptions</div>
+          <ul class="nav-list" id="sidebarSubsList"></ul>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="mainContent">
+
+      <!-- PAGE: HOME -->
+      <div class="page active" id="homePage">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-state__icon"><i class="fa-solid fa-play-circle"></i></div>
+          <h2 class="empty-state__heading">Start watching videos to help us build a feed of videos you'll love.</h2>
+          <p class="empty-state__sub">Sign in to like videos, comment, and subscribe.</p>
+          <button class="signin-btn signin-btn--outlined" id="emptySignInBtn">
+            <i class="fa-regular fa-circle-user"></i><span>Sign in</span>
+          </button>
+        </div>
+        <!-- Category filter chips -->
+        <div class="category-chips" id="categoryChips">
+          <button class="chip chip--active" data-cat="all">All</button>
+          <button class="chip" data-cat="Music"><i class="fa-solid fa-music"></i> Music</button>
+          <button class="chip" data-cat="Gaming"><i class="fa-solid fa-gamepad"></i> Gaming</button>
+          <button class="chip" data-cat="Education"><i class="fa-solid fa-graduation-cap"></i> Education</button>
+          <button class="chip" data-cat="Tech"><i class="fa-solid fa-microchip"></i> Technology</button>
+          <button class="chip" data-cat="Entertainment"><i class="fa-solid fa-clapperboard"></i> Entertainment</button>
+          <button class="chip" data-cat="Sports"><i class="fa-solid fa-trophy"></i> Sports</button>
+          <button class="chip" data-cat="News"><i class="fa-solid fa-newspaper"></i> News</button>
+          <button class="chip" data-cat="Cooking"><i class="fa-solid fa-utensils"></i> Cooking</button>
+          <button class="chip" data-cat="Travel"><i class="fa-solid fa-plane"></i> Travel</button>
+        </div>
+        <div class="results-section" id="resultsSection" hidden>
+          <p class="results-label" id="resultsLabel"></p>
+          <div class="shorts-section" id="shortsSection" style="display:none;">
+            <h2 class="shorts-section-title"><i class="fa-solid fa-film"></i> Shorts</h2>
+            <div class="shorts-grid" id="shortsGrid"></div>
+          </div>
+          <div id="videosSection">
+            <h2 class="videos-section-title" id="videosSectionTitle" style="display:none;"><i
+                class="fa-solid fa-play"></i> Videos</h2>
+            <div class="video-grid" id="videoGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: CHANNEL CREATION -->
+      <div class="page" id="channelCreationPage">
+        <div class="form-page-wrap">
+          <div class="form-page-card">
+            <div class="form-page-card__header">
+              <i class="fa-solid fa-circle-plus form-page-card__icon"></i>
+              <h1 class="form-page-card__title">Create your channel</h1>
+              <p class="form-page-card__sub">Your channel is where your content lives. You can customise it anytime.</p>
+            </div>
+            <div id="channelCreateMsg" class="form-message"></div>
+            <form id="channelCreateForm" class="vt-form">
+              <div class="cover-upload-wrap">
+                <div class="cover-preview" id="coverPreview">
+                  <span class="cover-preview__placeholder"><i class="fa-solid fa-image"></i> Add cover photo</span>
+                </div>
+                <label class="cover-upload-btn" for="channelCoverInput">
+                  <i class="fa-solid fa-camera"></i> Upload cover
+                </label>
+                <input type="file" id="channelCoverInput" accept="image/*" hidden />
+              </div>
+              <div class="avatar-name-row">
+                <div class="avatar-upload-wrap">
+                  <div class="avatar-preview" id="avatarPreview"><i class="fa-solid fa-user"></i></div>
+                  <label class="avatar-upload-btn" for="channelAvatarInput" title="Upload avatar">
+                    <i class="fa-solid fa-camera"></i>
+                  </label>
+                  <input type="file" id="channelAvatarInput" accept="image/*" hidden />
+                </div>
+                <div class="vt-field" style="flex:1">
+                  <label class="vt-label" for="channelNameInput">Channel name <span class="required">*</span></label>
+                  <input type="text" class="vt-input" id="channelNameInput" placeholder="e.g. Umair's Tech"
+                    maxlength="100" required />
+                </div>
+              </div>
+              <div class="vt-field">
+                <label class="vt-label" for="channelDescInput">Description</label>
+                <textarea class="vt-textarea" id="channelDescInput" placeholder="Tell viewers about your channel..."
+                  rows="4" maxlength="2000"></textarea>
+              </div>
+              <button type="submit" class="vt-btn vt-btn--primary" id="channelCreateSubmit">
+                <span class="spinner"></span>
+                <span class="btn-text"><i class="fa-solid fa-circle-check"></i> Create channel</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: CHANNEL -->
+      <div class="page" id="channelPage">
+        <div class="channel-header">
+          <div class="channel-cover" id="channelCoverEl"></div>
+          <div class="channel-info-bar">
+            <div class="channel-avatar-lg" id="channelAvatarEl"></div>
+            <div class="channel-meta">
+              <h1 class="channel-name" id="channelNameEl"></h1>
+              <p class="channel-stats" id="channelStatsEl"></p>
+              <p class="channel-desc" id="channelDescEl"></p>
+            </div>
+            <div class="channel-actions" id="channelActionsEl"></div>
+          </div>
+        </div>
+        <div class="channel-tabs">
+          <button class="channel-tab channel-tab--active" data-tab="videos">Videos</button>
+          <button class="channel-tab" data-tab="shorts">Shorts</button>
+        </div>
+        <div class="channel-content">
+          <div class="video-grid" id="channelVideoGrid"></div>
+          <div class="channel-empty" id="channelEmpty" style="display:none;">
+            <i class="fa-solid fa-video-slash"></i>
+            <p>No videos yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: VIDEO UPLOAD -->
+      <div class="page" id="uploadPage">
+        <div class="form-page-wrap">
+          <div class="form-page-card form-page-card--wide">
+            <div class="form-page-card__header">
+              <i class="fa-solid fa-cloud-arrow-up form-page-card__icon"></i>
+              <h1 class="form-page-card__title">Upload a video</h1>
+            </div>
+            <div id="uploadMsg" class="form-message"></div>
+            <form id="uploadForm" class="vt-form">
+              <div class="dropzone" id="videoDropzone">
+                <i class="fa-solid fa-cloud-arrow-up dropzone__icon"></i>
+                <p class="dropzone__text">Drag &amp; drop a video file here</p>
+                <p class="dropzone__sub">MP4, MOV, AVI, MKV, WEBM — max 200 MB</p>
+                <label class="vt-btn vt-btn--outline" for="videoFileInput">
+                  <i class="fa-solid fa-folder-open"></i> Choose file
+                </label>
+                <input type="file" id="videoFileInput" accept=".mp4,.mov,.avi,.mkv,.webm" hidden required />
+                <p class="dropzone__filename" id="videoFilename"></p>
+              </div>
+              <div class="upload-progress" id="uploadProgress" style="display:none;">
+                <div class="upload-progress__bar" id="uploadProgressBar"></div>
+                <span class="upload-progress__label" id="uploadProgressLabel">0%</span>
+              </div>
+              <div class="upload-form-grid">
+                <div class="upload-col">
+                  <div class="vt-field">
+                    <label class="vt-label" for="uploadTitle">Title <span class="required">*</span></label>
+                    <input type="text" class="vt-input" id="uploadTitle" placeholder="Add a descriptive title"
+                      maxlength="100" required />
+                  </div>
+                  <div class="vt-field">
+                    <label class="vt-label" for="uploadDesc">Description</label>
+                    <textarea class="vt-textarea" id="uploadDesc" placeholder="Tell viewers what your video is about..."
+                      rows="5" maxlength="5000"></textarea>
+                  </div>
+                  <div class="vt-field">
+                    <label class="vt-label" for="uploadTags">Tags</label>
+                    <input type="text" class="vt-input" id="uploadTags"
+                      placeholder="Separate tags with commas: tech, tutorial, js" />
+                  </div>
+                </div>
+                <div class="upload-col">
+                  <div class="vt-field">
+                    <label class="vt-label">Thumbnail</label>
+                    <div class="thumb-upload-wrap">
+                      <div class="thumb-preview" id="thumbPreview">
+                        <i class="fa-solid fa-image"></i><span>No thumbnail</span>
+                      </div>
+                      <label class="vt-btn vt-btn--outline vt-btn--sm" for="thumbnailFileInput">
+                        <i class="fa-solid fa-upload"></i> Upload
+                      </label>
+                      <input type="file" id="thumbnailFileInput" accept=".jpg,.jpeg,.png,.gif,.webp" hidden />
+                    </div>
+                  </div>
+                  <div class="vt-field">
+                    <label class="vt-label" for="uploadCategory">Category</label>
+                    <select class="vt-select" id="uploadCategory">
+                      <option value="Other">Other</option>
+                      <option value="Music">Music</option>
+                      <option value="Gaming">Gaming</option>
+                      <option value="News">News</option>
+                      <option value="Education">Education</option>
+                      <option value="Entertainment">Entertainment</option>
+                      <option value="Sports">Sports</option>
+                      <option value="Tech">Tech</option>
+                    </select>
+                  </div>
+                  <div class="vt-field">
+                    <label class="vt-label">Visibility</label>
+                    <div class="radio-group">
+                      <label class="radio-label"><input type="radio" name="visibility" value="public" checked />
+                        Public</label>
+                      <label class="radio-label"><input type="radio" name="visibility" value="unlisted" />
+                        Unlisted</label>
+                      <label class="radio-label"><input type="radio" name="visibility" value="private" />
+                        Private</label>
+                    </div>
+                  </div>
+                  <div class="vt-field">
+                    <label class="vt-label">Upload as Short?</label>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="isShortToggle" />
+                      <span class="toggle-track"></span>
+                      <span class="toggle-label">Short (60 sec max)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="upload-actions">
+                <button type="button" class="vt-btn vt-btn--ghost" id="cancelUploadBtn">Cancel</button>
+                <button type="submit" class="vt-btn vt-btn--primary" id="uploadSubmit">
+                  <span class="spinner"></span>
+                  <span class="btn-text"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: WATCH -->
+      <div class="page" id="watchPage">
+        <div class="watch-container">
+          <div class="watch-primary">
+            <div class="video-player-wrapper">
+              <video id="watchVideoPlayer" class="video-player" controls autoplay></video>
+            </div>
+            <div class="watch-info">
+              <h1 class="watch-title" id="watchTitle">Loading...</h1>
+              <div class="watch-stats-row">
+                <div class="watch-views" id="watchViews"></div>
+                <div class="watch-actions">
+                  <div class="watch-like-group">
+                    <button class="watch-like-btn" id="watchLikeBtn">
+                      <i class="fa-solid fa-thumbs-up"></i> <span id="watchLikes">0</span>
+                    </button>
+                    <div class="watch-action-divider"></div>
+                    <button class="watch-dislike-btn" id="watchDislikeBtn">
+                      <i class="fa-solid fa-thumbs-down"></i>
+                    </button>
+                  </div>
+                  <button class="watch-share-btn" id="watchShareBtn">
+                    <i class="fa-solid fa-share-nodes"></i> Share
+                  </button>
+                  <button class="watch-save-btn" id="watchSaveBtn">
+                    <i class="fa-regular fa-bookmark"></i> Save
+                  </button>
+                </div>
+              </div>
+              <div class="watch-channel-bar" id="watchChannelBar"></div>
+              <div class="watch-description-wrap">
+                <div class="watch-description" id="watchDescription"></div>
+              </div>
+              <!-- COMMENTS SECTION -->
+              <div class="comments-section" id="commentsSection">
+                <h3 class="comments-heading"><span id="commentCount">0</span> Comments</h3>
+                <div class="comment-post-row" id="commentPostRow" style="display:none;">
+                  <div class="comment-post-avatar" id="commentPostAvatar"></div>
+                  <div class="comment-input-wrap">
+                    <textarea class="comment-input" id="commentInput" placeholder="Add a comment..." rows="1"
+                      maxlength="1000"></textarea>
+                    <div class="comment-input-actions" id="commentInputActions" style="display:none;">
+                      <span class="comment-char-count" id="commentCharCount">0 / 1000</span>
+                      <div class="comment-btns">
+                        <button class="comment-cancel-btn" id="commentCancelBtn">Cancel</button>
+                        <button class="comment-submit-btn" id="commentSubmitBtn" disabled>Comment</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="comment-signin-prompt" id="commentSignInPrompt">
+                  <i class="fa-regular fa-circle-user"></i>
+                  <span>Please <button class="comment-signin-link" id="commentSignInLink">sign in</button> to
+                    comment.</span>
+                </div>
+                <div class="comments-list" id="commentsList">
+                  <div class="comments-loading" id="commentsLoading">
+                    <div class="loading-spinner"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="watch-sidebar">
+            <h3 class="watch-sidebar-title">Recommended</h3>
+            <div id="watchRecommendations" class="watch-recommendations-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: WATCH HISTORY -->
+      <div class="page" id="historyPage">
+        <div class="history-container">
+          <h1 class="history-title">Watch history</h1>
+          <div class="history-empty" id="historyEmpty" style="display:none;">
+            <i class="fa-regular fa-clock"></i>
+            <p>Videos you watch will appear here.</p>
+            <button class="vt-btn vt-btn--primary" id="historyHomeBtn">Start watching</button>
+          </div>
+          <div class="video-grid" id="historyGrid"></div>
+        </div>
+      </div>
+
+      <!-- PAGE: LIKED VIDEOS -->
+      <div class="page" id="likedPage">
+        <div class="history-container">
+          <h1 class="history-title">Liked videos</h1>
+          <div class="history-empty" id="likedEmpty" style="display:none;">
+            <i class="fa-regular fa-thumbs-up"></i>
+            <p>Videos you like will appear here.</p>
+            <button class="vt-btn vt-btn--primary" id="likedHomeBtn">Explore videos</button>
+          </div>
+          <div class="video-grid" id="likedGrid"></div>
+        </div>
+      </div>
+
+      <!-- PAGE: SUBSCRIPTIONS FEED -->
+      <div class="page" id="subscriptionsPage">
+        <div class="history-container">
+          <h1 class="history-title">Subscriptions</h1>
+          <div class="history-empty" id="subscriptionsEmpty" style="display:none;">
+            <i class="fa-regular fa-bell"></i>
+            <p>Subscribe to channels to see their latest videos here.</p>
+            <button class="vt-btn vt-btn--primary" id="subscriptionsHomeBtn">Explore channels</button>
+          </div>
+          <div class="video-grid" id="subscriptionsGrid"></div>
+        </div>
+      </div>
+
+      <!-- PAGE: USER SETTINGS -->
+      <div class="page" id="settingsPage">
+        <div class="form-page-wrap">
+          <div class="form-page-card form-page-card--wide">
+            <div class="form-page-card__header">
+              <i class="fa-solid fa-gear form-page-card__icon"></i>
+              <h1 class="form-page-card__title">Settings</h1>
+            </div>
+            <div id="settingsMsg" class="form-message"></div>
+            <div class="settings-tabs">
+              <button class="settings-tab active" data-tab="profile">Profile</button>
+              <button class="settings-tab" data-tab="password">Password</button>
+            </div>
+            <div id="profileTab" class="settings-tab-content active">
+              <form id="profileForm" class="vt-form">
+                <div class="avatar-name-row">
+                  <div class="avatar-upload-wrap">
+                    <div class="avatar-preview" id="settingsAvatarPreview"><i class="fa-solid fa-user"></i></div>
+                    <label class="avatar-upload-btn" for="settingsAvatarInput" title="Upload avatar">
+                      <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="settingsAvatarInput" accept="image/*" hidden />
+                  </div>
+                  <div class="vt-field" style="flex:1">
+                    <label class="vt-label">Channel name</label>
+                    <input type="text" class="vt-input" id="settingsChannelName" maxlength="100" />
+                  </div>
+                </div>
+                <div class="vt-field">
+                  <label class="vt-label">Channel description</label>
+                  <textarea class="vt-textarea" id="settingsChannelDesc" rows="4" maxlength="2000"></textarea>
+                </div>
+                <div class="cover-upload-wrap">
+                  <div class="cover-preview" id="settingsCoverPreview">
+                    <span class="cover-preview__placeholder"><i class="fa-solid fa-image"></i> Cover photo</span>
+                  </div>
+                  <label class="cover-upload-btn" for="settingsCoverInput">Upload cover</label>
+                  <input type="file" id="settingsCoverInput" accept="image/*" hidden />
+                </div>
+                <button type="submit" class="vt-btn vt-btn--primary" id="saveProfileBtn">Save changes</button>
+              </form>
+            </div>
+            <div id="passwordTab" class="settings-tab-content" style="display:none;">
+              <form id="passwordForm" class="vt-form">
+                <div class="vt-field">
+                  <label class="vt-label">Current password</label>
+                  <input type="password" class="vt-input" id="currentPassword" required />
+                </div>
+                <div class="vt-field">
+                  <label class="vt-label">New password (min 6 characters)</label>
+                  <input type="password" class="vt-input" id="newPassword" required />
+                </div>
+                <div class="vt-field">
+                  <label class="vt-label">Confirm new password</label>
+                  <input type="password" class="vt-input" id="confirmPassword" required />
+                </div>
+                <button type="submit" class="vt-btn vt-btn--primary" id="changePasswordBtn">Change password</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== BOTTOM NAV (mobile) ===== -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="#" class="bottom-nav__item bottom-nav__item--active" data-page="home">
+      <i class="fa-solid fa-house"></i><span>Home</span>
+    </a>
+    <a href="#" class="bottom-nav__item" data-page="shorts">
+      <i class="fa-solid fa-film"></i><span>Shorts</span>
+    </a>
+    <a href="#" class="bottom-nav__item" id="bottomUploadBtn">
+      <i class="fa-solid fa-circle-plus"></i><span></span>
+    </a>
+    <a href="#" class="bottom-nav__item" data-page="subscriptions">
+      <i class="fa-solid fa-rss"></i><span>Subscriptions</span>
+    </a>
+    <a href="#" class="bottom-nav__item" id="bottomSignInBtn">
+      <i class="fa-regular fa-circle-user"></i><span>You</span>
+    </a>
+  </nav>
+
+  <!-- ===== SHORTS PLAYER OVERLAY ===== -->
+  <div class="shorts-overlay" id="shortsOverlay">
+    <button class="shorts-close-btn" id="shortsCloseBtn" aria-label="Close shorts">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="shorts-player-wrap">
+      <button class="shorts-nav-btn" id="shortsPrevBtn" aria-label="Previous short" disabled>
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+      <div class="shorts-player-box" id="shortsPlayerBox">
+        <video id="shortsVideoPlayer" class="shorts-video" playsinline autoplay loop></video>
+        <div class="shorts-info-overlay">
+          <div class="shorts-channel-row">
+            <div class="shorts-channel-avatar" id="shortsChannelAvatar"></div>
+            <div class="shorts-channel-name" id="shortsChannelName"></div>
+            <button class="shorts-subscribe-btn" id="shortsSubscribeBtn">Subscribe</button>
+          </div>
+          <p class="shorts-title" id="shortsTitle"></p>
+        </div>
+        <div class="shorts-side-actions">
+          <button class="shorts-action-btn" id="shortsLikeBtn">
+            <i class="fa-solid fa-heart"></i>
+            <span id="shortsLikeCount">0</span>
+          </button>
+          <button class="shorts-action-btn" id="shortsDislikeBtn">
+            <i class="fa-solid fa-thumbs-down"></i>
+            <span id="shortsDislikeCount">0</span>
+          </button>
+        </div>
+        <div class="shorts-counter" id="shortsCounter">1 / 1</div>
+        <div class="shorts-loading" id="shortsLoading" style="display:none;">
+          <div class="spin-ring"></div>
+        </div>
+        <div class="shorts-progress">
+          <div class="shorts-progress-bar" id="shortsProgressBar"></div>
+        </div>
+      </div>
+      <button class="shorts-nav-btn" id="shortsNextBtn" aria-label="Next short">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Edit Video Modal -->
+  <div class="modal-overlay" id="editVideoModal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit video</h3>
+        <button class="modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <form id="editVideoForm">
+        <div class="vt-field">
+          <label>Title</label>
+          <input type="text" class="vt-input" id="editTitle" required maxlength="100">
+        </div>
+        <div class="vt-field">
+          <label>Description</label>
+          <textarea class="vt-textarea" id="editDescription" rows="4"></textarea>
+        </div>
+        <div class="vt-field">
+          <label>Category</label>
+          <select class="vt-select" id="editCategory">
+            <option>Other</option>
+            <option>Music</option>
+            <option>Gaming</option>
+            <option>News</option>
+            <option>Education</option>
+            <option>Entertainment</option>
+            <option>Sports</option>
+            <option>Tech</option>
+          </select>
+        </div>
+        <div class="vt-field">
+          <label>Visibility</label>
+          <div class="radio-group">
+            <label><input type="radio" name="visibility" value="public"> Public</label>
+            <label><input type="radio" name="visibility" value="unlisted"> Unlisted</label>
+            <label><input type="radio" name="visibility" value="private"> Private</label>
+          </div>
+        </div>
+        <div class="vt-field">
+          <label>Tags (comma separated)</label>
+          <input type="text" class="vt-input" id="editTags" placeholder="tech, tutorial, js">
+        </div>
+        <div class="vt-field">
+          <label>Thumbnail (optional)</label>
+          <input type="file" id="editThumbnail" accept="image/*">
+          <div id="currentThumbPreview" style="margin-top: 8px;"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="vt-btn vt-btn--ghost" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="vt-btn vt-btn--primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="channel.js"></script>
+</body>
+
+</html>
